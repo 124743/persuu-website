@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persuu | CRM Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f0f1b;
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    position:fixed;
+    width:100%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    background:linear-gradient(90deg,#00f2ff,#8a2be2);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f2ff;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    background:linear-gradient(90deg,#00f2ff,#8a2be2);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    margin:20px 0;
+    max-width:600px;
+    opacity:0.8;
+}
+
+.btn{
+    padding:12px 30px;
+    background:linear-gradient(90deg,#00f2ff,#8a2be2);
+    border:none;
+    border-radius:30px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:32px;
+}
+
+.services, .pricing{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:15px;
+    backdrop-filter: blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #8a2be2;
+}
+
+.price{
+    font-size:28px;
+    margin:15px 0;
+    color:#00f2ff;
+}
+
+.contact{
+    text-align:center;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:none;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(255,255,255,0.05);
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Persuu</div>
+    <nav>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Never Miss a Follow-up</h1>
+    <p>Persoo helps businesses manage leads, automate follow-ups, and close more sales without hiring extra staff.</p>
+    <button class="btn" onclick="scrollToSection()">Get Started</button>
+</section>
+
+<section id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services">
+        <div class="card">
+            <h3>CRM Setup</h3>
+            <p>Complete setup of HubSpot / Zoho CRM with custom sales pipeline.</p>
+        </div>
+        <div class="card">
+            <h3>Automation</h3>
+            <p>WhatsApp & Email reminders, auto follow-ups and smart workflows.</p>
+        </div>
+        <div class="card">
+            <h3>Training & Support</h3>
+            <p>Staff training and ongoing monthly optimization support.</p>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <h2 class="section-title">Pricing Plans</h2>
+    <div class="pricing">
+        <div class="card">
+            <h3>Basic</h3>
+            <div class="price">₹2,999</div>
+            <p>CRM Setup</p>
+            <p>Pipeline Creation</p>
+            <p>1 Hour Training</p>
+        </div>
+        <div class="card">
+            <h3>Standard</h3>
+            <div class="price">₹4,999</div>
+            <p>CRM + Automation</p>
+            <p>WhatsApp Reminders</p>
+            <p>1 Month Support</p>
+        </div>
+        <div class="card">
+            <h3>Premium</h3>
+            <div class="price">₹7,999</div>
+            <p>Full Automation</p>
+            <p>Reporting Dashboard</p>
+            <p>3 Month Support</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button class="btn" onclick="submitForm()">Send Message</button>
+    </div>
+</section>
+
+<footer>
+    © 2026 Persuu | CRM Automation Services
+</footer>
+
+<script>
+function scrollToSection(){
+    document.getElementById("services").scrollIntoView({behavior:"smooth"});
+}
+
+function submitForm(){
+    alert("Thank you! We will contact you soon.");
+}
+</script>
+
+</body>
+</html>
